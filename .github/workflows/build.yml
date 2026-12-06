@@ -74,3 +74,40 @@ jobs:
       - name: Run project
         shell: bash
         run: dotnet run --project "$PROJECT_PATH" --configuration "$BUILD_CONFIGURATION" --no-build
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore test dependencies
+        run: dotnet restore tests/MyApp.Tests/MyApp.Tests.csproj
+
+      - name: Run unit tests
+        run: dotnet test tests/MyApp.Tests/MyApp.Tests.csproj --configuration Release
+
+  format:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore dependencies
+        run: dotnet restore MyApp.slnx
+
+      - name: Verify code formatting
+        run: dotnet format MyApp.slnx --verify-no-changes --no-restore

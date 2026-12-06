@@ -34,14 +34,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check repository structure
-        shell: bash
-        run: bash scripts/check-repository.sh "$PROJECT_PATH"
-
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Check repository structure
+        shell: bash
+        run: bash scripts/check-repository.sh "$PROJECT_PATH"
 
       - name: Show SDK version
         shell: bash
@@ -58,6 +58,10 @@ jobs:
       - name: Publish project
         shell: bash
         run: dotnet publish "$PROJECT_PATH" --configuration "$BUILD_CONFIGURATION" --no-restore --output ./artifacts/app
+
+      - name: List artifact contents
+        shell: bash
+        run: ls -R ./artifacts/app
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

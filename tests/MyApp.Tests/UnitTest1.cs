@@ -20,6 +20,6 @@ public class CalculatorTests
     [Fact]
     public void Add_Zero_ReturnsSameNumber()
     {
-        Assert.Equal(7, Calculator.Add(7, 0));
+        Assert.Equal(7, Calculator.Add(0, 0));
     }
 }
